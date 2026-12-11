@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #fbf6f0;
+  --color-sand: #f3e9dd;
+  --color-linen: #ede0d1;
+  --color-clay: #b98a63;
+  --color-clay-dark: #9a6d49;
+  --color-espresso: #2e241e;
+  --color-mocha: #6f5a4a;
+  --color-rose: #e9c9c1;
+  --color-rose-deep: #c98f85;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --radius-4xl: 2rem;
+  --shadow-soft: 0 18px 40px -24px rgba(46, 36, 30, 0.35);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-rose);
+    color: var(--color-espresso);
+  }
+
+  input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+}
+
+.grain {
+  background-image: radial-gradient(rgba(46, 36, 30, 0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.rise-in {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.35s ease-out both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .fade-in {
+    animation: none;
+  }
+  html { scroll-behavior: auto; }
+}
