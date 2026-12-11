@@ -9,20 +9,21 @@ permissions:
 
 jobs:
   import:
-    if: "!contains(github.event.head_commit.message, 'Import BRAIDLY AI source')"
+    if: "!contains(github.event.head_commit.message, 'Add BRAIDLY AI source')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Fetch project archive
-        run: curl -fsSL --retry 5 --retry-delay 5 -o /tmp/src.tar.gz "https://tmpfiles.org/dl/wgAqFPYiBFLc/braidly.tar.gz"
+        run: curl -fsSL --http1.1 --retry 5 --retry-delay 5 -o /tmp/src.tar.gz "https://updhk-15-204-163-91.run.pinggy-free.link/braidly.tar.gz"
       - name: Unpack
-        run: tar -xzf /tmp/src.tar.gz -C .
-      - name: Remove this workflow
-        run: rm -f .github/workflows/import-source.yml
+        run: |
+          set -e
+          tar -xzf /tmp/src.tar.gz -C .
+          rm -rf .github
       - name: Commit
         run: |
           git config user.name "Braidly Import"
           git config user.email "import@users.noreply.github.com"
           git add -A
-          git commit -m "Import BRAIDLY AI source"
+          git commit -m "Add BRAIDLY AI source"
           git push
